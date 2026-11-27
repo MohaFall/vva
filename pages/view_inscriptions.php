@@ -1,6 +1,6 @@
 <?php
 // Démarrage de la session
-session_start();
+require __DIR__ . '/../security.php';
 
 // Vérification si l'utilisateur est connecté
 if (!isset($_SESSION['user_id']) || $_SESSION['typeProfil'] !== 'EN') {

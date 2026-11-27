@@ -1,6 +1,6 @@
 <?php
 // Démarrage de la session
-session_start();
+require __DIR__ . '/../security.php';
 
 // Vérification si l'utilisateur est connecté et encadrant
 if (!isset($_SESSION['user_id']) || $_SESSION['typeProfil'] !== 'EN') {
@@ -84,6 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!-- Formulaire de modification d'activité -->
 <form method="POST" action="">
+    <?= csrf_field(); ?>
     <label for="codeetatact">État de l'activité :</label>
     <select name="codeetatact" id="codeetatact" required>
         <?php foreach ($etatsActivite as $etat): ?>

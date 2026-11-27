@@ -132,3 +132,16 @@ button {
 button:hover {
     background-color: #af4c4c;
 }
+
+/* Boutons d'action dans les tableaux */
+form.inline-form {
+    display: inline-block;
+    margin: 0;
+}
+
+form.inline-form button {
+    width: auto;
+    margin: 0;
+    padding: 5px 10px;
+    font-size: 14px;
+}

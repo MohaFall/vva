@@ -1,5 +1,5 @@
 <?php
-session_start();
+require __DIR__ . '/../security.php';
 
 if (!isset($_SESSION['user_id']) || $_SESSION['typeProfil'] !== 'EN') {
     header('Location: login.php');
@@ -65,6 +65,7 @@ try {
 <?php endif; ?>
 
 <form method="POST" action="">
+    <?= csrf_field(); ?>
     <label for="codeanim">Code de l'animation :</label>
     <input type="text" name="codeanim" id="codeanim" maxlength="8" required>
 

@@ -1,6 +1,6 @@
 <?php
 // Démarrage de la session
-session_start();
+require __DIR__ . '/../security.php';
 
 // Vérification si l'utilisateur est connecté et encadrant
 if (!isset($_SESSION['user_id']) || $_SESSION['typeProfil'] !== 'EN') {
@@ -8,16 +8,18 @@ if (!isset($_SESSION['user_id']) || $_SESSION['typeProfil'] !== 'EN') {
     exit;
 }
 
+require_post();
+
 // Inclusion du fichier de configuration
 include('../config.php');
 
-// Vérification des paramètres GET
-if (!isset($_GET['codeanim']) || !isset($_GET['dateact'])) {
+// Vérification des paramètres du formulaire
+if (!isset($_POST['codeanim']) || !isset($_POST['dateact'])) {
     die("Erreur : paramètres invalides.");
 }
 
-$codeAnim = $_GET['codeanim'];
-$dateAct = $_GET['dateact'];
+$codeAnim = $_POST['codeanim'];
+$dateAct = $_POST['dateact'];
 
 try {
     // Vérification que l'état "AN" existe dans la table ETAT_ACT

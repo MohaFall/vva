@@ -1,8 +1,5 @@
 <?php
-// Vérifier si une session est déjà active avant de la démarrer
-if (session_status() == PHP_SESSION_NONE) {
-    session_start();
-}
+// The session is already started by security.php, loaded first by the page
 ?>
 <!DOCTYPE html>
 <html lang="fr">

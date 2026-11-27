@@ -1,6 +1,6 @@
 <?php
 // Démarrage de la session
-session_start();
+require __DIR__ . '/../security.php';
 
 // Vérification si l'utilisateur est connecté et encadrant
 if (!isset($_SESSION['user_id']) || $_SESSION['typeProfil'] !== 'EN') {
@@ -85,6 +85,7 @@ try {
 
 <!-- Formulaire de création d'activité -->
 <form method="POST" action="">
+    <?= csrf_field(); ?>
     <label for="codeanim">Animation associée :</label>
     <select name="codeanim" id="codeanim" required>
         <option value="">-- Sélectionner une animation --</option>

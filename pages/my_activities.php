@@ -1,6 +1,6 @@
 <?php
 // Démarrage de la session
-session_start();
+require __DIR__ . '/../security.php';
 
 // Vérification si l'utilisateur est connecté
 if (!isset($_SESSION['user_id'])) {
@@ -50,7 +50,14 @@ try {
                     <td><?= htmlspecialchars($activity['DATEACT']); ?></td>
                     <td><?= htmlspecialchars($activity['HRRDVACT']); ?></td>
                     <td>
-                        <a href="toggle_registration.php?action=unregister&code=<?= urlencode($activity['CODEANIM']); ?>&date=<?= urlencode($activity['DATEACT']); ?>&redirect=my_activities.php">Se désinscrire</a>
+                        <form method="POST" action="toggle_registration.php" class="inline-form">
+                            <?= csrf_field(); ?>
+                            <input type="hidden" name="action" value="unregister">
+                            <input type="hidden" name="code" value="<?= htmlspecialchars($activity['CODEANIM']); ?>">
+                            <input type="hidden" name="date" value="<?= htmlspecialchars($activity['DATEACT']); ?>">
+                            <input type="hidden" name="redirect" value="my_activities.php">
+                            <button type="submit">Se désinscrire</button>
+                        </form>
                     </td>
                 </tr>
             <?php endforeach; ?>

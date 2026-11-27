@@ -1,6 +1,6 @@
 <?php
 // Démarrage de la session
-session_start();
+require __DIR__ . '/../security.php';
 
 // Vérification si l'utilisateur est connecté et encadrant
 if (!isset($_SESSION['user_id']) || $_SESSION['typeProfil'] !== 'EN') {
@@ -60,7 +60,12 @@ try {
                         <!-- Liens pour modifier ou fermer l'activité -->
                         <a href="edit_activity.php?codeanim=<?= urlencode($activity['CODEANIM']); ?>&dateact=<?= urlencode($activity['DATEACT']); ?>">Modifier</a>
                         <?php if ($activity['CODEETATACT'] !== 'FE'): ?>
-                            | <a href="close_activity.php?codeanim=<?= urlencode($activity['CODEANIM']); ?>&dateact=<?= urlencode($activity['DATEACT']); ?>" onclick="return confirm('Êtes-vous sûr de vouloir fermer cette activité ?');">Fermer</a>
+                            <form method="POST" action="close_activity.php" class="inline-form" onsubmit="return confirm('Êtes-vous sûr de vouloir fermer cette activité ?');">
+                                <?= csrf_field(); ?>
+                                <input type="hidden" name="codeanim" value="<?= htmlspecialchars($activity['CODEANIM']); ?>">
+                                <input type="hidden" name="dateact" value="<?= htmlspecialchars($activity['DATEACT']); ?>">
+                                <button type="submit">Fermer</button>
+                            </form>
                         <?php endif; ?>
                     </td>
                 </tr>

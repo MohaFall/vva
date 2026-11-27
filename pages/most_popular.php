@@ -1,5 +1,5 @@
 <?php
-session_start();
+require __DIR__ . '/../security.php';
 
 // Only a logged-in supervisor (encadrant) can see statistics
 if (!isset($_SESSION['user_id']) || $_SESSION['typeProfil'] !== 'EN') {

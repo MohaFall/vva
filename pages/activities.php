@@ -1,5 +1,5 @@
 <?php
-session_start();
+require __DIR__ . '/../security.php';
 
 // Vérification si l'utilisateur est connecté
 if (!isset($_SESSION['user_id'])) {
@@ -101,12 +101,26 @@ try {
                     <td>
                         <?php if ($activity['IS_INSCRIT'] > 0): ?>
                             <!-- L'utilisateur est inscrit -->
-                            <a href="toggle_registration.php?action=unregister&code=<?= urlencode($activity['CODEANIM']); ?>&date=<?= urlencode($activity['DATEACT']); ?>&redirect=activities.php">Se désinscrire</a>
+                            <form method="POST" action="toggle_registration.php" class="inline-form">
+                                <?= csrf_field(); ?>
+                                <input type="hidden" name="action" value="unregister">
+                                <input type="hidden" name="code" value="<?= htmlspecialchars($activity['CODEANIM']); ?>">
+                                <input type="hidden" name="date" value="<?= htmlspecialchars($activity['DATEACT']); ?>">
+                                <input type="hidden" name="redirect" value="activities.php">
+                                <button type="submit">Se désinscrire</button>
+                            </form>
                         <?php endif; ?>
 
                         <?php if ($activity['IS_INSCRIT'] == 0 && $activity['NBREPLACEANIM'] > 0): ?>
                             <!-- L'utilisateur n'est pas inscrit -->
-                            <a href="toggle_registration.php?action=register&code=<?= urlencode($activity['CODEANIM']); ?>&date=<?= urlencode($activity['DATEACT']); ?>&redirect=activities.php">S'inscrire</a>
+                            <form method="POST" action="toggle_registration.php" class="inline-form">
+                                <?= csrf_field(); ?>
+                                <input type="hidden" name="action" value="register">
+                                <input type="hidden" name="code" value="<?= htmlspecialchars($activity['CODEANIM']); ?>">
+                                <input type="hidden" name="date" value="<?= htmlspecialchars($activity['DATEACT']); ?>">
+                                <input type="hidden" name="redirect" value="activities.php">
+                                <button type="submit">S'inscrire</button>
+                            </form>
                         <?php endif; ?>
                     </td>
                 </tr>

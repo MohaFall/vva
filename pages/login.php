@@ -2,8 +2,8 @@
 // Inclusion du fichier de configuration
 include('../config.php');
 
-// Démarrage de la session
-session_start();
+// Session + vérification du jeton CSRF
+require __DIR__ . '/../security.php';
 
 // Initialisation des messages d'erreur
 $error = "";
@@ -25,6 +25,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             if ($user && password_verify($password, $user['MDP'])) {
                 // Connexion réussie
+                // New session id and new CSRF token: a value known before login is useless afterwards
+                session_regenerate_id(true);
+                unset($_SESSION['csrf_token']);
                 $_SESSION['user_id'] = $user['USER'];
                 $_SESSION['username'] = $user['NOMCOMPTE'];
                 $_SESSION['prenom'] = $user['PRENOMCOMPTE'];
@@ -49,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <?php include('../includes/header.php'); ?>
 <h1>Connexion</h1>
 <form method="POST" action="">
+    <?= csrf_field(); ?>
     <label for="username">Nom d'utilisateur :</label><br>
     <input type="text" id="username" name="username" required><br><br>
 

@@ -1,4 +1,7 @@
 <?php
+// Session + vérification du jeton CSRF
+require __DIR__ . '/../security.php';
+
 // Inclusion du fichier de configuration
 include('../config.php');
 
@@ -51,6 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <?php include('../includes/header.php'); ?>
 <h1>Inscription</h1>
 <form method="POST" action="">
+    <?= csrf_field(); ?>
     <label for="user">Identifiant (USER) :</label><br>
     <input type="text" id="user" name="user" required><br><br>
 

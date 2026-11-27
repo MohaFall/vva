@@ -1,6 +1,6 @@
 <?php
 // Démarrage de la session
-session_start();
+require __DIR__ . '/../security.php';
 
 // Vérification si l'utilisateur est connecté
 if (!isset($_SESSION['user_id'])) {
@@ -8,16 +8,18 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
+require_post();
+
 // Inclusion du fichier de configuration
 include('../config.php');
 
-// Vérification du paramètre GET
-if (!isset($_GET['code']) || empty($_GET['code'])) {
+// Vérification du paramètre du formulaire
+if (empty($_POST['code'])) {
     die("Erreur : aucun code d'activité spécifié.");
 }
 
 // Récupération des informations sur l'activité
-$codeAnim = $_GET['code'];
+$codeAnim = $_POST['code'];
 $activity = [];
 try {
     $sql = "SELECT act.CODEANIM, act.DATEACT, act.HRRDVACT, anim.NBREPLACEANIM 

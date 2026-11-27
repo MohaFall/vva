@@ -1,5 +1,5 @@
 <?php
-session_start();
+require __DIR__ . '/../security.php';
 
 if (!isset($_SESSION['user_id']) || $_SESSION['typeProfil'] !== 'EN') {
     header('Location: login.php');

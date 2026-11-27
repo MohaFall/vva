@@ -1,5 +1,5 @@
 <?php
-session_start();
+require __DIR__ . '/../security.php';
 
 // Only a logged-in supervisor (encadrant) can see statistics
 if (!isset($_SESSION['user_id']) || $_SESSION['typeProfil'] !== 'EN') {
@@ -55,8 +55,8 @@ if (isset($_GET['vacancier'])) {
         <select name="vacancier" id="vacancier" onchange="this.form.submit()">
             <option value="">-- Sélectionner --</option>
             <?php foreach ($vacanciers as $v): ?>
-                <option value="<?= ($v['USER']) ?>" <?= ($v['USER'] === $selectedVacancier) ? 'selected' : '' ?>>
-                <?= ($v['NOMCOMPTE'] . ' ' . $v['PRENOMCOMPTE']) ?>
+                <option value="<?= htmlspecialchars($v['USER']) ?>" <?= ($v['USER'] === $selectedVacancier) ? 'selected' : '' ?>>
+                <?= htmlspecialchars($v['NOMCOMPTE'] . ' ' . $v['PRENOMCOMPTE']) ?>
                 </option>
 
             <?php endforeach; ?>

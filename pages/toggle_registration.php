@@ -1,6 +1,6 @@
 <?php
 // Démarrage de la session
-session_start();
+require __DIR__ . '/../security.php';
 
 // Vérification si l'utilisateur est connecté
 if (!isset($_SESSION['user_id'])) {
@@ -8,20 +8,22 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
+require_post();
+
 // Inclusion du fichier de configuration
 include('../config.php');
 
-// Vérification des paramètres GET
-if (!isset($_GET['action'], $_GET['code'], $_GET['date']) || empty($_GET['action']) || empty($_GET['code']) || empty($_GET['date'])) {
+// Vérification des paramètres du formulaire
+if (empty($_POST['action']) || empty($_POST['code']) || empty($_POST['date'])) {
     die("Erreur : paramètres invalides.");
 }
 
-$action = $_GET['action'];
-$codeAnim = $_GET['code'];
-$dateAct = $_GET['date'];
+$action = $_POST['action'];
+$codeAnim = $_POST['code'];
+$dateAct = $_POST['date'];
 
-// Déterminer la redirection par défaut ou spécifique
-$redirect = isset($_GET['redirect']) ? $_GET['redirect'] : 'activities.php';
+// Only these two pages are accepted: nobody can send the user to another website
+$redirect = ($_POST['redirect'] ?? '') === 'my_activities.php' ? 'my_activities.php' : 'activities.php';
 
 try {
     if ($action === 'register') {

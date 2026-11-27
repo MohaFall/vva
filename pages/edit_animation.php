@@ -1,6 +1,6 @@
 <?php
 // Démarrage de la session
-session_start();
+require __DIR__ . '/../security.php';
 
 // Vérification si l'utilisateur est connecté et encadrant
 if (!isset($_SESSION['user_id']) || $_SESSION['typeProfil'] !== 'EN') {
@@ -83,6 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!-- Formulaire de modification d'animation -->
 <form method="POST" action="">
+    <?= csrf_field(); ?>
     <label for="nomanim">Nom de l'animation :</label>
     <input type="text" name="nomanim" id="nomanim" value="<?= htmlspecialchars($animation['NOMANIM']); ?>" required>
 
