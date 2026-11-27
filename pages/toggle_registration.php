@@ -38,14 +38,6 @@ try {
             'dateinscrip' => date('Y-m-d'),
         ]);
 
-        //Mis à jour du nombre d'inscription à cette activité
-        $sqlUpdate = "UPDATE activite SET nbInscription = nbInscription + 1 WHERE CODEANIM = :codeanim AND DATEACT = :dateact";
-        $stmt = $pdo->prepare($sqlUpdate);
-        $stmt->execute([
-            'codeanim' => $codeAnim,
-            'dateact' => $dateAct,
-        ]);
-
         // Mise à jour des places disponibles
         $sqlUpdate = "UPDATE ANIMATION SET NBREPLACEANIM = NBREPLACEANIM - 1 WHERE CODEANIM = :codeanim";
         $stmtUpdate = $pdo->prepare($sqlUpdate);
@@ -58,14 +50,6 @@ try {
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
             'user' => $_SESSION['user_id'],
-            'codeanim' => $codeAnim,
-            'dateact' => $dateAct,
-        ]);
-
-        //Mis à jour du nombre d'inscription à cette activité
-        $sqlUpdate = "UPDATE activite SET nbInscription = nbInscription - 1 WHERE CODEANIM = :codeanim AND DATEACT = :dateact";
-        $stmt = $pdo->prepare($sqlUpdate);
-        $stmt->execute([
             'codeanim' => $codeAnim,
             'dateact' => $dateAct,
         ]);
