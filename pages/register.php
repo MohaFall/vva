@@ -43,7 +43,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $success = "Inscription réussie ! Vous pouvez maintenant vous connecter.";
             }
         } catch (PDOException $e) {
-            $error = "Erreur interne : " . $e->getMessage();
+            error_log($e->getMessage());
+            $error = "Erreur interne.";
         }
     } else {
         $error = "Tous les champs sont obligatoires.";

@@ -20,7 +20,8 @@ try {
     $stmt->execute([':type' => 'VA']);
     $vacanciers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    die("Erreur lors du chargement des vacanciers : " . $e->getMessage());
+    error_log($e->getMessage());
+    die("Erreur lors du chargement des vacanciers.");
 }
 
 // Si un vacancier est sélectionné
@@ -37,7 +38,8 @@ if (isset($_GET['vacancier'])) {
         $stmt->execute([':id' => $selectedVacancier]);
         $activites = $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (PDOException $e) {
-        die("Erreur lors de la récupération des activités : " . $e->getMessage());
+        error_log($e->getMessage());
+        die("Erreur lors de la récupération des activités.");
     }
 }
 ?>

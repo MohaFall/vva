@@ -42,7 +42,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $message = "Animation créée avec succès.";
         }
     } catch (PDOException $e) {
-        $error = "Erreur lors de la sauvegarde : " . $e->getMessage();
+        error_log($e->getMessage());
+        $error = "Erreur lors de la sauvegarde.";
     }
 }
 
@@ -52,7 +53,8 @@ try {
     $stmt = $pdo->query("SELECT * FROM ANIMATION");
     $animations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    $error = "Erreur lors de la récupération des animations : " . $e->getMessage();
+    error_log($e->getMessage());
+    $error = "Erreur lors de la récupération des animations.";
 }
 ?>
 

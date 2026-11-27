@@ -33,7 +33,8 @@ try {
     ]);
     $inscrits = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    die("Erreur lors de la récupération des inscrits : " . $e->getMessage());
+    error_log($e->getMessage());
+    die("Erreur lors de la récupération des inscrits.");
 }
 ?>
 

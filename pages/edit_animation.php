@@ -26,7 +26,8 @@ try {
         die("Erreur : animation introuvable.");
     }
 } catch (PDOException $e) {
-    die("Erreur lors de la récupération de l'animation : " . $e->getMessage());
+    error_log($e->getMessage());
+    die("Erreur lors de la récupération de l'animation.");
 }
 
 // Gestion de la soumission du formulaire
@@ -66,7 +67,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
         $message = "Animation modifiée avec succès.";
     } catch (PDOException $e) {
-        $error = "Erreur lors de la modification : " . $e->getMessage();
+        error_log($e->getMessage());
+        $error = "Erreur lors de la modification.";
     }
 }
 ?>

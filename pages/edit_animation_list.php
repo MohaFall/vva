@@ -12,7 +12,8 @@ try {
     $stmt = $pdo->query("SELECT CODEANIM, NOMANIM, DATECREATIONANIM FROM ANIMATION ORDER BY DATECREATIONANIM DESC");
     $animations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    die("Erreur lors de la récupération des animations : " . $e->getMessage());
+    error_log($e->getMessage());
+    die("Erreur lors de la récupération des animations.");
 }
 ?>
 

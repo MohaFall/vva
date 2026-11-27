@@ -38,6 +38,7 @@ try {
     header("Location: list_activities.php?success=1"); // Redirection après succès
     exit;
 } catch (PDOException $e) {
-    die("Erreur lors de la fermeture de l'activité : " . $e->getMessage());
+    error_log($e->getMessage());
+    die("Erreur lors de la fermeture de l'activité.");
 }
 ?>

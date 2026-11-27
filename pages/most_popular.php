@@ -25,7 +25,8 @@ try {
     $stmt->execute();
     $activity = $stmt->fetch(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    die("Erreur lors de la récupération de l'activité : " . $e->getMessage());
+    error_log($e->getMessage());
+    die("Erreur lors de la récupération de l'activité.");
 }
 ?>
 

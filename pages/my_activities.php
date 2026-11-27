@@ -24,7 +24,8 @@ try {
     $stmt->execute(['user' => $_SESSION['user_id']]);
     $myActivities = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    die("Erreur lors de la récupération des activités : " . $e->getMessage());
+    error_log($e->getMessage());
+    die("Erreur lors de la récupération des activités.");
 }
 ?>
 

@@ -34,7 +34,8 @@ try {
         die("Erreur : activité non trouvée.");
     }
 } catch (PDOException $e) {
-    die("Erreur lors de la récupération de l'activité : " . $e->getMessage());
+    error_log($e->getMessage());
+    die("Erreur lors de la récupération de l'activité.");
 }
 
 // Vérification des places disponibles
@@ -65,7 +66,8 @@ try {
 
     echo "Inscription réussie ! Vous êtes maintenant inscrit à cette activité.";
 } catch (PDOException $e) {
-    die("Erreur lors de l'inscription : " . $e->getMessage());
+    error_log($e->getMessage());
+    die("Erreur lors de l'inscription.");
 }
 ?>
 <a href="activities.php">Retour à la liste des activités</a>

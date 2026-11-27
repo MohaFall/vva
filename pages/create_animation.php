@@ -42,7 +42,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
         $message = "Animation créée avec succès.";
     } catch (PDOException $e) {
-        $error = "Erreur lors de la création : " . $e->getMessage();
+        error_log($e->getMessage());
+        $error = "Erreur lors de la création.";
     }
 }
 
@@ -51,7 +52,8 @@ try {
     $stmt = $pdo->query("SELECT CODETYPEANIM, NOMTYPEANIM FROM type_anim");
     $typeAnimations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    $error = "Erreur lors de la récupération des types d'animations : " . $e->getMessage();
+    error_log($e->getMessage());
+    $error = "Erreur lors de la récupération des types d'animations.";
 }
 ?>
 

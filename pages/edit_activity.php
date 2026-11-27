@@ -29,7 +29,8 @@ try {
         die("Erreur : activité introuvable.");
     }
 } catch (PDOException $e) {
-    die("Erreur lors de la récupération de l'activité : " . $e->getMessage());
+    error_log($e->getMessage());
+    die("Erreur lors de la récupération de l'activité.");
 }
 
 // Récupération des états d'activités existants
@@ -38,7 +39,8 @@ try {
     $stmt = $pdo->query("SELECT CODEETATACT, NOMETATACT FROM ETAT_ACT");
     $etatsActivite = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    $error = "Erreur lors de la récupération des états d'activités : " . $e->getMessage();
+    error_log($e->getMessage());
+    $error = "Erreur lors de la récupération des états d'activités.";
 }
 
 // Gestion de la soumission du formulaire
@@ -67,7 +69,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
         $message = "Activité modifiée avec succès.";
     } catch (PDOException $e) {
-        $error = "Erreur lors de la modification : " . $e->getMessage();
+        error_log($e->getMessage());
+        $error = "Erreur lors de la modification.";
     }
 }
 ?>

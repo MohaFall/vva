@@ -41,7 +41,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $error = "Nom d'utilisateur ou mot de passe incorrect.";
             }
         } catch (PDOException $e) {
-            $error = "Erreur interne : " . $e->getMessage();
+            error_log($e->getMessage());
+            $error = "Erreur interne.";
         }
     } else {
         $error = "Veuillez remplir tous les champs.";

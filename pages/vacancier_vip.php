@@ -29,7 +29,8 @@ try {
     ");
     $vacanciers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    die("Erreur SQL : " . $e->getMessage());
+    error_log($e->getMessage());
+    die("Erreur lors de la récupération des vacanciers.");
 }
 ?>
 

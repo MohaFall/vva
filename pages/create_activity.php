@@ -41,7 +41,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
         $message = "Activité créée avec succès.";
     } catch (PDOException $e) {
-        $error = "Erreur lors de la création : " . $e->getMessage();
+        error_log($e->getMessage());
+        $error = "Erreur lors de la création.";
     }
 }
 
@@ -51,7 +52,8 @@ try {
     $stmt = $pdo->query("SELECT CODEANIM, NOMANIM FROM ANIMATION");
     $animations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    $error = "Erreur lors de la récupération des animations : " . $e->getMessage();
+    error_log($e->getMessage());
+    $error = "Erreur lors de la récupération des animations.";
 }
 
 // Récupération des états d'activités existants
@@ -60,7 +62,8 @@ try {
     $stmt = $pdo->query("SELECT CODEETATACT, NOMETATACT FROM ETAT_ACT");
     $etatsActivite = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    $error = "Erreur lors de la récupération des états d'activités : " . $e->getMessage();
+    error_log($e->getMessage());
+    $error = "Erreur lors de la récupération des états d'activités.";
 }
 
 // Récupération des responsables existants (encadrants uniquement)
@@ -69,7 +72,8 @@ try {
     $stmt = $pdo->query("SELECT NOMCOMPTE, PRENOMCOMPTE FROM COMPTE WHERE TYPEPROFIL = 'EN'");
     $responsables = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    $error = "Erreur lors de la récupération des responsables : " . $e->getMessage();
+    error_log($e->getMessage());
+    $error = "Erreur lors de la récupération des responsables.";
 }
 ?>
 

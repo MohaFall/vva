@@ -18,7 +18,8 @@ try {
     $stmt->execute();
     $animations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    die("Erreur lors de la récupération des animations : " . $e->getMessage());
+    error_log($e->getMessage());
+    die("Erreur lors de la récupération des animations.");
 }
 
 // Récupération des activités avec leur statut d'inscription
@@ -48,7 +49,8 @@ try {
 
     $activities = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    die("Erreur lors de la récupération des activités : " . $e->getMessage());
+    error_log($e->getMessage());
+    die("Erreur lors de la récupération des activités.");
 }
 ?>
 
